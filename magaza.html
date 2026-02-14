@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mağaza | YBG13™</title>
+    <style>
+        /* TEMEL AYARLAR */
+        :root { --yesil: #b8e600; --siyah: #121212; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: #fff; overflow-x: hidden; }
+
+        /* NAVBAR & HAMBURGER */
+        .navbar {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: 900; text-decoration: none; color: #000; }
+        .logo span { color: var(--yesil); }
+
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { text-decoration: none; color: #333; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--yesil); }
+
+        .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; z-index: 1100; }
+        .hamburger span { width: 25px; height: 3px; background: #000; transition: 0.3s; }
+
+        /* BAŞLIK (EN ÜSTTE VE ORTADA) */
+        .page-header { text-align: center; padding: 40px 20px 20px; }
+        .page-header h1 { font-size: 2.5rem; font-weight: 900; margin-bottom: 10px; }
+        .line { width: 50px; height: 5px; background: var(--yesil); margin: 0 auto; }
+
+        /* KARTLAR (GRID) */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto 50px;
+        }
+
+        .p-card {
+            border: 1px solid #eee;
+            padding: 25px;
+            border-radius: 15px;
+            position: relative;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .p-card:hover { transform: translateY(-5px); border-color: var(--yesil); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .p-tag { position: absolute; top: 15px; right: 15px; font-size: 10px; background: var(--yesil); padding: 3px 8px; border-radius: 5px; font-weight: bold; }
+        .p-card h3 { margin-bottom: 10px; font-size: 1.2rem; }
+        .p-card p { font-size: 0.9rem; color: #666; margin-bottom: 20px; }
+        .p-price { font-weight: 900; font-size: 1.1rem; margin-bottom: 15px; }
+        .p-btn { background: #000; color: #fff; text-align: center; padding: 10px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
+
+        /* MOBİL UYUM */
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links {
+                position: fixed; right: -100%; top: 0; height: 100vh; width: 80%;
+                background: #fff; flex-direction: column; justify-content: center; align-items: center;
+                transition: 0.4s; box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            }
+            .nav-links.active { right: 0; }
+            .page-header h1 { font-size: 1.8rem; }
+            .product-grid { grid-template-columns: 1fr; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">YBG<span>13</span></a>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                <li><a href="portfolyo.html">Portfolyo</a></li>
+                <li><a href="magaza.html">Mağaza</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>Hizmetlerimiz</h1>
+        <div class="line"></div>
+    </div>
+
+    <div class="product-grid" id="grid">
+        <div class="p-card">
+            <div class="p-tag">WEB</div>
+            <h3>Kurumsal Web Paketi</h3>
+            <p>Profesyonel ve hızlı kurumsal kimlik siteleri.</p>
+            <div class="p-price">₺18.000+</div>
+            <a href="iletisim.html" class="p-btn">Teklif Al</a>
+        </div>
+        </div>
+
+    <script>
+        // Hamburger Menü Aç/Kapat
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+ const hizmetler = [
+    // --- EN ÇOK SATANLAR (VİTRİN) ---
+    {t:"WEB", h:"Kurumsal Web Paketi", f:"₺18.000+", a:"Şirketinizi dijital dünyada temsil edecek, hız ve SEO odaklı vizyoner proje."},
+    {t:"WEB", h:"E-Ticaret Sistemi", f:"₺35.000+", a:"Kendi platformunuz üzerinden, komisyonsuz satış yapmaya hemen başlayın."},
+    {t:"DESTEK", h:"SEO Çalışması", f:"₺10.000", a:"Google arama sonuçlarında ilk sayfayı hedefleyerek organik trafiğinizi artırın."},
+    {t:"MOBİL", h:"iOS & Android Uygulama", f:"₺85.000+", a:"Tek kod tabanıyla her iki platformda da kusursuz çalışan mobil çözümler."},
+    
+    // --- POPÜLER ENTEGRASYONLAR ---
+    {t:"API", h:"Sanal POS Entegrasyonu", f:"₺7.500", a:"İyzico, Stripe veya banka sistemleriyle 24 saatte ödeme almaya başlayın."},
+    {t:"API", h:"Pazaryeri Bağlantısı", f:"₺12.000", a:"Trendyol ve Hepsiburada stoklarınızı web sitenizle tam uyumlu yönetin."},
+    {t:"WEB", h:"Landing Page", f:"₺8.500", a:"Reklam kampanyalarınız için hazırlanan, satışa dönüştürme oranı yüksek tek sayfa."},
+
+    // --- ÖZEL YAZILIM & AI ---
+    {t:"YAZILIM", h:"Özel CRM Paneli", f:"₺45.000+", a:"Müşteri trafiğinizi ve satış ekibinizin performansını anlık olarak takip edin."},
+    {t:"YAZILIM", h:"Chatbot AI", f:"₺20.000+", a:"Yapay zeka desteğiyle müşterilerinize mesai saatleri dışında da destek verin."},
+    {t:"YAZILIM", h:"SaaS Girişim Paketi", f:"₺35.000+", a:"Abonelik modelli dijital iş fikrinizi uçtan uca hayata geçirelim."},
+
+    // --- TEKNİK DESTEK & GÜVENLİK ---
+    {t:"DESTEK", h:"Hız Optimizasyonu", f:"₺6.000", a:"Sitenizin açılış hızını 1 saniyenin altına düşürerek kullanıcı kaybını önleyin."},
+    {t:"GÜVENLİK", h:"Sızma Testi", f:"₺25.000", a:"Siber saldırılara karşı sisteminizdeki tüm açıkları profesyonelce raporlayalım."},
+    {t:"DESTEK", h:"Yıllık Teknik Bakım", f:"₺15.000", a:"Sunucu yönetimi, yedekleme ve güncellemelerle siteniz her zaman güvende."},
+    
+    // --- TASARIM & ANALİZ ---
+    {t:"TASARIM", h:"UI/UX Modernizasyon", f:"₺15.000+", a:"Eski görünen sitenizi modern trendlere göre yeniden tasarlayıp canlandıralım."},
+    {t:"VERİ", h:"Raporlama Paneli", f:"₺12.500", a:"Şirketinizin karmaşık verilerini basit ve anlaşılır grafiklere dönüştürün."},
+    {t:"TASARIM", h:"Kurumsal Kimlik & Logo", f:"₺7.500", a:"Markanıza özel logo, kartvizit ve sosyal medya tasarım setleri."},
+
+    // --- DİĞER SERVİSLER ---
+    {t:"API", h:"SMS & Mail Otomasyonu", f:"₺5.000", a:"Müşterilerinize otomatik işlem bildirimleri ve pazarlama mesajları gönderin."},
+    {t:"GÜVENLİK", h:"SSL & Veri Güvenliği", f:"₺4.000", a:"Uçtan uca şifreleme ile kullanıcı verilerini ve prestijinizi koruyun."},
+    {t:"VERİ", h:"Veritabanı SQL Bakım", f:"₺8.000", a:"Şişen veritabanlarını temizleyerek sistem performansını %50 artırın."},
+    {t:"YAZILIM", h:"Bulut Arşiv Sistemi", f:"₺35.000", a:"Şirket içi dökümanlarınıza her yerden erişebileceğiniz güvenli depolama."}
+];
+// Kartları Ekrana Basan Döngü
+grid.innerHTML = ""; // Önce içini temizle
+hizmetler.forEach(hizmet => {
+    grid.innerHTML += `
+        <div class="p-card">
+            <div class="p-tag">${hizmet.t}</div>
+            <h3>${hizmet.h}</h3>
+            <p>${hizmet.a}</p> <div class="p-price">${hizmet.f}</div>
+            <a href="iletisim.html" class="p-btn">Teklif Al</a>
+        </div>
+    `;
+});
+
+        hizmetler.forEach(hizmet => {
+            grid.innerHTML += `
+                <div class="p-card">
+                    <div class="p-tag">${hizmet.t}</div>
+                    <h3>${hizmet.h}</h3>
+                    <p>YBG13 güvencesiyle profesyonel çözüm.</p>
+                    <div class="p-price">${hizmet.f}</div>
+                    <a href="iletisim.html" class="p-btn">Teklif Al</a>
+                </div>
+            `;
+        });
+    </script>
+ <footer class="footer">
+    <p>© 2026 YBG13. Tüm hakları saklıdır.</p>
+</footer>
+</body>
+</html>
